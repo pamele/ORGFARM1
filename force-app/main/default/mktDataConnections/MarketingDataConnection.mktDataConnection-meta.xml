@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MktDataConnection xmlns="http://soap.sforce.com/2006/04/metadata">
+    <accessType>Shared</accessType>
+    <connectionMethod>Ingress</connectionMethod>
+    <connectionStatus>ACTIVE</connectionStatus>
+    <connectorName>MarketingDataConnector</connectorName>
+    <externalRecordIdentifier>7a54feb2-79b0-4825-9282-db8ab0b17850</externalRecordIdentifier>
+    <isActivityEnabled>false</isActivityEnabled>
+    <isSentosEnabled>false</isSentosEnabled>
+    <masterLabel>MarketingDataConnection</masterLabel>
+    <parameters>
+        <fullName>MarketingDataConnector_orgId</fullName>
+        <paramName>orgId</paramName>
+        <value>core/prod/00Dbm00001Bl9VdEAJ</value>
+    </parameters>
+    <shouldAutoCreatePolicies>false</shouldAutoCreatePolicies>
+</MktDataConnection>
