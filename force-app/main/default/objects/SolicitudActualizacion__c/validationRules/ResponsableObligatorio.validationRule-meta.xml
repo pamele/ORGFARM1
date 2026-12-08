@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ResponsableObligatorio</fullName>
+    <active>true</active>
+    <description>Exigir responsable en todas las altas y ediciones de solicitudes.</description>
+    <errorConditionFormula>ISBLANK(Responsable__c)</errorConditionFormula>
+    <errorMessage>Debe indicar un responsable para la solicitud.</errorMessage>
+</ValidationRule>

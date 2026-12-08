@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Responsable__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Responsable</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Solicitudes asignadas</relationshipLabel>
+    <relationshipName>SolicitudesActualizacionResponsable</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

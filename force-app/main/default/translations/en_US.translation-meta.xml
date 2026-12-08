@@ -2,6 +2,18 @@
 <Translations xmlns="http://soap.sforce.com/2006/04/metadata">
     <flowDefinitions>
         <flows/>
+        <fullName>SCP_Gestion_Estado</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>SolicitudActualizacion_Estado</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>Solicitud_Testamentaria_Estado</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
         <fullName>sfdc_default_ReportExport_Protection_Flow</fullName>
     </flowDefinitions>
     <quickActions>

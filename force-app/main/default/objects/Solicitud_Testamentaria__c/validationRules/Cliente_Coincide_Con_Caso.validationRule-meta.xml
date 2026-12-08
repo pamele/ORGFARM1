@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cliente_Coincide_Con_Caso</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ISBLANK(Caso__r.AccountId), Cliente__c &lt;&gt; Caso__r.AccountId)</errorConditionFormula>
+    <errorDisplayField>Cliente__c</errorDisplayField>
+    <errorMessage>El cliente debe coincidir con la cuenta del caso; el caso debe tener una cuenta.</errorMessage>
+</ValidationRule>

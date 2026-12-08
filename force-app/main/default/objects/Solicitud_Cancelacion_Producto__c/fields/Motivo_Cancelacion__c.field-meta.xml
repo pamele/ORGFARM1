@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_Cancelacion__c</fullName>
+    <description>No incluir credenciales, números bancarios completos ni datos sensibles innecesarios.</description>
+    <label>Motivo de cancelación</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

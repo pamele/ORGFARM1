@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>InicializarSolicitud</name>
+        <label>Inicializar solicitud</label>
+        <locationX>120</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Fecha_Solicitud__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendiente de revisión</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Requisitos_Revisados__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>MarcarLista</name>
+        <label>Marcar lista para cancelar</label>
+        <locationX>400</locationX>
+        <locationY>750</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Lista para cancelar</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>MarcarPendiente</name>
+        <label>Marcar pendiente de revisión</label>
+        <locationX>650</locationX>
+        <locationY>750</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendiente de revisión</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>EsNuevaSolicitud</name>
+        <label>¿Es nueva solicitud?</label>
+        <locationX>300</locationX>
+        <locationY>200</locationY>
+        <defaultConnector>
+            <targetReference>EstadoModificado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Actualización</defaultConnectorLabel>
+        <rules>
+            <name>Nueva</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>InicializarSolicitud</targetReference>
+            </connector>
+            <label>Nueva</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>EstadoModificado</name>
+        <label>¿Cambio explícito de estado?</label>
+        <locationX>400</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>SincronizarRevision</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Estado sin cambio</defaultConnectorLabel>
+        <rules>
+            <name>EstadoCambiado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Estado__c</elementReference>
+                </rightValue>
+            </conditions>
+            <label>Estado cambiado: conservar selección</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>RevisionCompletada</name>
+        <label>¿Requisitos revisados?</label>
+        <locationX>500</locationX>
+        <locationY>650</locationY>
+        <defaultConnector>
+            <targetReference>MarcarPendiente</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Revisados</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Requisitos_Revisados__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MarcarLista</targetReference>
+            </connector>
+            <label>Sí</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SincronizarRevision</name>
+        <label>¿Revisión modificada y estado abierto?</label>
+        <locationX>400</locationX>
+        <locationY>500</locationY>
+        <defaultConnectorLabel>Sin cambios automáticos</defaultConnectorLabel>
+        <rules>
+            <name>RevisionEnAbierto</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Requisitos_Revisados__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Requisitos_Revisados__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizada</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Rechazada</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizada</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Rechazada</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>RevisionCompletada</targetReference>
+            </connector>
+            <label>Casilla cambiada en estado abierto</label>
+        </rules>
+    </decisions>
+    <description>Inicializa la solicitud y sincroniza la revisión en estados abiertos; respeta cambios explícitos de estado y estados terminales.</description>
+    <environments>Default</environments>
+    <interviewLabel>Gestión de solicitud {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Gestión de estado de solicitud de cancelación</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>300</locationX>
+        <locationY>100</locationY>
+        <connector>
+            <targetReference>EsNuevaSolicitud</targetReference>
+        </connector>
+        <object>Solicitud_Cancelacion_Producto__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
