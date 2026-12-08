@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>InicializarPendiente</name>
+        <label>Forzar estado inicial pendiente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendiente de verificación</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>MarcarLista</name>
+        <label>Marcar lista para actualizar</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Lista para actualizar</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>MarcarPendiente</name>
+        <label>Volver a pendiente de verificación</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendiente de verificación</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>EsAlta</name>
+        <label>¿Es una nueva solicitud?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>PuedeSincronizar</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Solicitud existente</defaultConnectorLabel>
+        <rules>
+            <name>Nueva</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>InicializarPendiente</targetReference>
+            </connector>
+            <label>Nueva</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>PuedeSincronizar</name>
+        <label>¿Cambió la verificación sin estado terminal?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Sin cambios de verificación</defaultConnectorLabel>
+        <rules>
+            <name>VerificacionCambiada</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SincronizarEstado</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Verificada</targetReference>
+            </connector>
+            <label>Sincronizar</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Verificada</name>
+        <label>¿Identidad verificada?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>MarcarPendiente</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No verificada</defaultConnectorLabel>
+        <rules>
+            <name>SiVerificada</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IdentidadVerificada__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MarcarLista</targetReference>
+            </connector>
+            <label>Sí</label>
+        </rules>
+    </decisions>
+    <description>Forzar el estado inicial y sincronizar al alternar identidad, sin reabrir estados terminales.</description>
+    <formulas>
+        <name>SincronizarEstado</name>
+        <dataType>Boolean</dataType>
+        <expression>AND($Record.IdentidadVerificada__c &lt;&gt; $Record__Prior.IdentidadVerificada__c, NOT(OR(TEXT($Record__Prior.Estado__c) = &quot;Finalizada&quot;, TEXT($Record__Prior.Estado__c) = &quot;Rechazada&quot;)), NOT(OR(TEXT($Record.Estado__c) = &quot;Finalizada&quot;, TEXT($Record.Estado__c) = &quot;Rechazada&quot;)))</expression>
+    </formulas>
+    <interviewLabel>Solicitud actualización estado {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Solicitud actualización - estado</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>EsAlta</targetReference>
+        </connector>
+        <object>SolicitudActualizacion__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

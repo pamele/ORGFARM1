@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataSourceObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <dataSource>ConversationTranscripts_00Dbm00001Bl9Vd</dataSource>
+    <externalRecordIdentifier>RELATED_RECORD_00Dbm00001Bl9Vd</externalRecordIdentifier>
+    <masterLabel>RELATED_RECORD_00Dbm00001Bl9Vd</masterLabel>
+    <storageType>LOCAL</storageType>
+    <templateVersion>1</templateVersion>
+</DataSourceObject>
