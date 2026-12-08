@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>AsignarFecha</name>
+        <label>Asignar fecha actual</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Fecha_Recepcion__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FechaActual</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>InicializarEstado</name>
+        <label>Inicializar estado pendiente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendiente de documentación</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FaltaFecha</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>MarcarLista</name>
+        <label>Marcar lista para revisión</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Lista para revisión</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>MarcarPendiente</name>
+        <label>Marcar pendiente de documentación</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendiente de documentación</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>DocumentacionCompleta</name>
+        <label>¿Documentación completa?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>MarcarPendiente</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Documentación incompleta</defaultConnectorLabel>
+        <rules>
+            <name>Completa</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Documentacion_Completa__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MarcarLista</targetReference>
+            </connector>
+            <label>Completa</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>EsCreacion</name>
+        <label>¿Creación?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>PuedeActualizarEstado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No es creación</defaultConnectorLabel>
+        <rules>
+            <name>Nuevo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>InicializarEstado</targetReference>
+            </connector>
+            <label>Nuevo</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>FaltaFecha</name>
+        <label>¿Falta la fecha?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Fecha informada</defaultConnectorLabel>
+        <rules>
+            <name>FechaVacia</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Fecha_Recepcion__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AsignarFecha</targetReference>
+            </connector>
+            <label>Fecha vacía</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>PuedeActualizarEstado</name>
+        <label>¿Cambió el indicador y no está finalizada?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Sin cambio permitido</defaultConnectorLabel>
+        <rules>
+            <name>CambioPermitido</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Documentacion_Completa__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Documentacion_Completa__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizada</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizada</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DocumentacionCompleta</targetReference>
+            </connector>
+            <label>Cambio permitido</label>
+        </rules>
+    </decisions>
+    <description>Inicializa la solicitud y sincroniza el estado al cambiar documentación, salvo estado Finalizada.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FechaActual</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <interviewLabel>Solicitud de Testamentaría: estado {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Solicitud de Testamentaría - Estado</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>EsCreacion</targetReference>
+        </connector>
+        <object>Solicitud_Testamentaria__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

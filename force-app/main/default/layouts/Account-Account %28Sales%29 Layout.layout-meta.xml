@@ -118,6 +118,14 @@
                 <field>CustomerPriority__c</field>
             </layoutItems>
             <layoutItems>
+                <behavior>Edit</behavior>
+                <field>NextFollowUpDate__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>FollowUpOverdue__c</field>
+            </layoutItems>
+            <layoutItems>
                 <behavior>Required</behavior>
                 <field>SLAExpirationDate__c</field>
             </layoutItems>

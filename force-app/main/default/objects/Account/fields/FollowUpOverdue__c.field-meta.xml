@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FollowUpOverdue__c</fullName>
+    <formula>AND(NOT(ISBLANK(NextFollowUpDate__c)), NextFollowUpDate__c &lt; TODAY())</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Seguimiento vencido</label>
+    <type>Checkbox</type>
+</CustomField>

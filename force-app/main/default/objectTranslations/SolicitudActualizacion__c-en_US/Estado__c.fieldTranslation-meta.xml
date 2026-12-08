@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Estado --></label>
+    <name>Estado__c</name>
+    <picklistValues>
+        <masterLabel>Finalizada</masterLabel>
+        <translation><!-- Finalizada --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lista para actualizar</masterLabel>
+        <translation><!-- Lista para actualizar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pendiente de verificación</masterLabel>
+        <translation><!-- Pendiente de verificación --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rechazada</masterLabel>
+        <translation><!-- Rechazada --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

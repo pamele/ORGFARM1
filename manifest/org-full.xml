@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
+        <members>AccountFollowUpService</members>
+        <members>AccountFollowUpServiceTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
         <members>apexEmailNotifications</members>
         <name>ApexEmailNotifications</name>
+    </types>
+    <types>
+        <members>AccountFollowUp</members>
+        <name>ApexTrigger</name>
     </types>
     <types>
         <members>AppSwitcher</members>
@@ -91,6 +100,8 @@
     <types>
         <members>Account.Active__c</members>
         <members>Account.CustomerPriority__c</members>
+        <members>Account.FollowUpOverdue__c</members>
+        <members>Account.NextFollowUpDate__c</members>
         <members>Account.NumberofLocations__c</members>
         <members>Account.SLAExpirationDate__c</members>
         <members>Account.SLASerialNumber__c</members>
@@ -909,6 +920,28 @@
         <members>RELATED_RECORD_00Dbm00001Bl9Vd__dll.id__c</members>
         <members>RELATED_RECORD_00Dbm00001Bl9Vd__dll.org_id__c</members>
         <members>RELATED_RECORD_00Dbm00001Bl9Vd__dll.record_id__c</members>
+        <members>SolicitudActualizacion__c.Caso__c</members>
+        <members>SolicitudActualizacion__c.Cliente__c</members>
+        <members>SolicitudActualizacion__c.Estado__c</members>
+        <members>SolicitudActualizacion__c.Fecha__c</members>
+        <members>SolicitudActualizacion__c.IdentidadVerificada__c</members>
+        <members>SolicitudActualizacion__c.Observaciones__c</members>
+        <members>SolicitudActualizacion__c.Responsable__c</members>
+        <members>SolicitudActualizacion__c.TipoModificacion__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Caso__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Cliente__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Estado__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Fecha_Solicitud__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Motivo_Cancelacion__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Observaciones__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Requisitos_Revisados__c</members>
+        <members>Solicitud_Cancelacion_Producto__c.Tipo_Producto__c</members>
+        <members>Solicitud_Testamentaria__c.Caso__c</members>
+        <members>Solicitud_Testamentaria__c.Cliente__c</members>
+        <members>Solicitud_Testamentaria__c.Documentacion_Completa__c</members>
+        <members>Solicitud_Testamentaria__c.Estado__c</members>
+        <members>Solicitud_Testamentaria__c.Fecha_Recepcion__c</members>
+        <members>Solicitud_Testamentaria__c.Observaciones__c</members>
         <members>StaticCurrencyRates_Home__dll.DataSourceObject__c</members>
         <members>StaticCurrencyRates_Home__dll.DataSource__c</members>
         <members>StaticCurrencyRates_Home__dll.FromISOCurrencyCode__c</members>
@@ -1350,6 +1383,9 @@
         <members>SkillRequirement</members>
         <members>SlackChannelRelatedRecord</members>
         <members>SocialPersona</members>
+        <members>SolicitudActualizacion__c</members>
+        <members>Solicitud_Cancelacion_Producto__c</members>
+        <members>Solicitud_Testamentaria__c</members>
         <members>Solution</members>
         <members>SourceCodeRepoProvider</members>
         <members>SourceCodeRepository</members>
@@ -1407,6 +1443,20 @@
         <members>WorkTypeGroupMember</members>
         <members>WorkflowSLAAction</members>
         <name>CustomObject</name>
+    </types>
+    <types>
+        <members>SolicitudActualizacion__c-en_US</members>
+        <members>Solicitud_Cancelacion_Producto__c-en_US</members>
+        <members>Solicitud_Testamentaria__c-en_US</members>
+        <name>CustomObjectTranslation</name>
+    </types>
+    <types>
+        <members>Activate_Account_Follow_Up</members>
+        <name>CustomPermission</name>
+    </types>
+    <types>
+        <members>Solicitud_Cancelacion_Producto__c</members>
+        <name>CustomTab</name>
     </types>
     <types>
         <members>Enablement_sfdcSESv60/</members>
@@ -1562,10 +1612,16 @@
         <name>FlexiPage</name>
     </types>
     <types>
+        <members>SCP_Gestion_Estado</members>
+        <members>SolicitudActualizacion_Estado</members>
+        <members>Solicitud_Testamentaria_Estado</members>
         <members>sfdc_default_ReportExport_Protection_Flow</members>
         <name>Flow</name>
     </types>
     <types>
+        <members>SCP_Gestion_Estado</members>
+        <members>SolicitudActualizacion_Estado</members>
+        <members>Solicitud_Testamentaria_Estado</members>
         <members>sfdc_default_ReportExport_Protection_Flow</members>
         <name>FlowDefinition</name>
     </types>
@@ -1732,6 +1788,9 @@
         <members>ShippingRateGroup-Shipping Rate Group Layout</members>
         <members>SkillRequirement-Skill Requirement Layout</members>
         <members>SocialPersona-Social Persona Layout</members>
+        <members>SolicitudActualizacion__c-Solicitud de actualización Layout</members>
+        <members>Solicitud_Cancelacion_Producto__c-Solicitud de Cancelación de Producto Layout</members>
+        <members>Solicitud_Testamentaria__c-Solicitud de Testamentaría Layout</members>
         <members>Solution-Solution Layout</members>
         <members>StandardShippingRate-Standard Shipping Rate Layout</members>
         <members>Task-Task Layout</members>
@@ -2115,7 +2174,12 @@
         <name>ObjectSourceTargetMap</name>
     </types>
     <types>
+        <members>Account_Follow_Up</members>
+        <members>Account_Follow_Up_Automation</members>
         <members>Experience_Profile_Manager</members>
+        <members>Gestor_Solicitudes_Testamentarias</members>
+        <members>SCP_Gestor</members>
+        <members>SolicitudesActualizacionInternas</members>
         <members>sfdcInternalInt__sfdc_a360</members>
         <members>sfdcInternalInt__sfdc_a360_sfcrm_data_extract</members>
         <members>sfdcInternalInt__sfdc_nc_constraints_engine_deploy</members>
@@ -2706,6 +2770,9 @@
         <members>ShippingCarrierMethod</members>
         <members>ShippingConfigurationSet</members>
         <members>SiqUserBlacklist</members>
+        <members>SolicitudActualizacion__c</members>
+        <members>Solicitud_Cancelacion_Producto__c</members>
+        <members>Solicitud_Testamentaria__c</members>
         <members>SourceCodeRepoProvider</members>
         <members>SourceCodeRepository</members>
         <members>StagedInviteeEmail</members>
@@ -2868,6 +2935,9 @@
         <members>ServiceTerritoryMember</members>
         <members>Shift</members>
         <members>Shipment</members>
+        <members>SolicitudActualizacion__c</members>
+        <members>Solicitud_Cancelacion_Producto__c</members>
+        <members>Solicitud_Testamentaria__c</members>
         <members>Solution</members>
         <members>Task</members>
         <members>WorkOrder</members>
@@ -2888,6 +2958,14 @@
         <name>Translations</name>
     </types>
     <types>
+        <members>SolicitudActualizacion__c.CasoMismoCliente</members>
+        <members>SolicitudActualizacion__c.EstadoTerminalInmutable</members>
+        <members>SolicitudActualizacion__c.ResponsableObligatorio</members>
+        <members>Solicitud_Cancelacion_Producto__c.Caso_Cliente_Coincidente</members>
+        <members>Solicitud_Testamentaria__c.Cliente_Coincide_Con_Caso</members>
+        <name>ValidationRule</name>
+    </types>
+    <types>
         <members>Account.Billing</members>
         <members>Campaign.ViewCampaignInfluenceReport</members>
         <members>Case.UpsellCrosssellOpportunity</members>
@@ -2904,6 +2982,9 @@
         <name>WorkflowFieldUpdate</name>
     </types>
     <types>
+        <members>SCP_Gestion_Estado</members>
+        <members>SolicitudActualizacion_Estado</members>
+        <members>Solicitud_Testamentaria_Estado</members>
         <members>sfdc_default_ReportExport_Protection_Flow</members>
         <name>WorkflowFlowAutomation</name>
     </types>

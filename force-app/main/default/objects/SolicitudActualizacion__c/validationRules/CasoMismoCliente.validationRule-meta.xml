@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CasoMismoCliente</fullName>
+    <active>true</active>
+    <description>El caso debe pertenecer al cliente de la solicitud en alta y en edición.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Caso__c)), NOT(ISBLANK(Cliente__c)), Caso__r.AccountId &lt;&gt; Cliente__c)</errorConditionFormula>
+    <errorMessage>El caso debe pertenecer al cliente de la solicitud.</errorMessage>
+</ValidationRule>

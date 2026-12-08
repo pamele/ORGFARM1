@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EstadoTerminalInmutable</fullName>
+    <active>true</active>
+    <description>Impide cualquier cambio manual o automático de un estado previamente terminal.</description>
+    <errorConditionFormula>AND(NOT(ISNEW()), OR(ISPICKVAL(PRIORVALUE(Estado__c), &quot;Finalizada&quot;), ISPICKVAL(PRIORVALUE(Estado__c), &quot;Rechazada&quot;)), ISCHANGED(Estado__c))</errorConditionFormula>
+    <errorMessage>No se puede cambiar un estado terminal.</errorMessage>
+</ValidationRule>
